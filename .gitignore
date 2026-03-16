@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+env/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data (don't commit large files — use .gitkeep in empty dirs)
+data/raw/*.csv
+data/cleaned/*.csv
+data/*.db
+
+# Outputs
+outputs/charts/*.png
+outputs/charts/*.pdf
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+*.key
