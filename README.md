@@ -1,6 +1,8 @@
 # Data Pipeline: End-to-End with Python & SQL
 
-A complete data pipeline that collects, cleans, queries, and visualizes real-world data — built to demonstrate the foundational skills of data and AI engineering.
+A reproducible portfolio pipeline that collects or generates raw data, cleans it, loads SQLite tables, runs SQL analysis, and exports charts.
+
+**Author:** Ruqia Rasheed
 
 > **Why I built this:** AI systems are only as good as the data fed into them. This project shows I understand how data moves from raw source to usable form — a critical skill for any AI engineer.
 
