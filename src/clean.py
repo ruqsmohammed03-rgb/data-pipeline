@@ -10,7 +10,6 @@ re-run from scratch.
 """
 
 import pandas as pd
-import numpy as np
 from pathlib import Path
 
 # ── Paths ─────────────────────────────────────────────────────
@@ -44,7 +43,7 @@ def handle_nulls(df: pd.DataFrame) -> pd.DataFrame:
     Handle missing values with deliberate strategy:
     - Numeric columns: fill with median (robust to outliers)
     - String columns: fill with 'Unknown'
-    - Drop rows where the target/key column is null
+    - Apply target/key-specific row filtering in a dataset-specific step
     """
     null_counts = df.isnull().sum()
     if null_counts.sum() == 0:

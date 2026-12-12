@@ -1,6 +1,6 @@
-# Data Pipeline: End-to-End with Python & SQL
+# Data Pipeline: CSV Cleaning and SQLite Loading
 
-A reproducible portfolio pipeline that collects or generates raw data, cleans it, loads SQLite tables, runs SQL analysis, and exports charts.
+A small portfolio example that cleans a user-provided CSV and loads the cleaned data into SQLite.
 
 **Author:** Ruqia Rasheed
 
@@ -8,21 +8,17 @@ A reproducible portfolio pipeline that collects or generates raw data, cleans it
 
 ---
 
-## What the Pipeline Does
+## What Is Implemented
 
 ```
-[Raw Data Source]
-      ↓  collect.py
-[Raw CSV]
-      ↓  clean.py
-[Cleaned CSV] ──→ [SQLite Database]
-      ↓  queries/
-[SQL Analysis]
-      ↓  visualize.py
-[Charts + Report]
+data/raw/dataset.csv
+      ↓  src/clean.py
+data/cleaned/dataset_clean.csv
+      ↓  src/load_db.py
+data/database.db (table: main_data)
 ```
 
-Each step is a separate, testable script — not one giant notebook.
+Collection, SQL analysis, visualization, and notebooks are not included in this repository.
 
 ---
 
@@ -31,30 +27,11 @@ Each step is a separate, testable script — not one giant notebook.
 ```
 data-pipeline/
 ├── README.md
-├── LEARNING.md
 ├── requirements.txt
-├── .gitignore
-│
-├── data/
-│   ├── raw/           ← original data, never modified
-│   └── cleaned/       ← output of clean.py
-│
-├── notebooks/
-│   └── exploration.ipynb   ← scratchpad for experiments
-│
-├── queries/
-│   ├── summary_stats.sql
-│   ├── top_performers.sql
-│   └── trends_over_time.sql
-│
 ├── src/
-│   ├── collect.py     ← download or generate raw data
-│   ├── clean.py       ← pandas cleaning logic
-│   ├── load_db.py     ← load cleaned CSV into SQLite
-│   └── visualize.py   ← generate charts from DB
-│
-└── outputs/
-    └── charts/        ← generated visualizations
+│   ├── clean.py
+│   └── load_db.py
+└── data/              ← input and generated files are not tracked
 ```
 
 ---
@@ -67,36 +44,23 @@ git clone https://github.com/ruqsmohammed03-rgb/data-pipeline.git
 cd data-pipeline
 pip install -r requirements.txt
 
-# 2. Run the pipeline end-to-end
-python src/collect.py      # fetch/generate raw data
-python src/clean.py        # clean + save to data/cleaned/
-python src/load_db.py      # load into SQLite
-python src/visualize.py    # generate charts to outputs/charts/
+# 2. Place your source CSV at data/raw/dataset.csv
+mkdir -p data/raw
+# Copy your CSV to data/raw/dataset.csv
 
-# 3. Or explore interactively
-jupyter notebook notebooks/exploration.ipynb
+# 3. Clean and load it (run from the repository root)
+python src/clean.py
+python src/load_db.py
 ```
 
 ---
 
-## 📦 Requirements
-
-```
-pandas
-numpy
-matplotlib
-seaborn
-jupyter
-requests        # for data collection
-```
+The cleaning script fills numeric missing values with column medians, fills text missing values with `Unknown`, removes exact duplicate rows, and parses columns whose names contain `date`. Dataset-specific keys or targets are not automatically dropped; add and validate those rules for your input.
 
 ---
 
 ## 🔗 How This Connects to AI Engineering
 
 This pipeline is the foundation of any ML workflow:
-- **collect.py** = data ingestion (feeds into training datasets)
 - **clean.py** = data preprocessing (critical for model quality)
 - **load_db.py** = structured storage (how production ML systems store features)
-- **queries/** = feature exploration (understanding what goes into the model)
-- **visualize.py** = monitoring & reporting (how you track model data drift)
